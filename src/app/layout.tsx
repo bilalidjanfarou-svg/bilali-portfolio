@@ -1,11 +1,12 @@
+
 import type { Metadata } from "next";
 import "./globals.css";
-import ThemeProvider from "@/components/theme-provider";
+import ThemeProvider from "@/components/providers/theme-provider";
 
 export const metadata: Metadata = {
   title: "Bilali Djanfarou | Portfolio",
   description:
-    "Portfolio professionnel de Bilali Djanfarou, étudiant en mathématiques et développeur web.",
+    "Portfolio de Bilali Djanfarou, étudiant en mathématiques et développeur web.",
 };
 
 export default function RootLayout({
@@ -15,8 +16,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr" suppressHydrationWarning>
-      <body className="antialiased">
-        <ThemeProvider>{children}</ThemeProvider>
+      <body>
+        {/* Le thème est disponible dans toutes les pages */}
+        <ThemeProvider>
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

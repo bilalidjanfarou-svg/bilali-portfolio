@@ -1,5 +1,7 @@
+
 @import "tailwindcss";
 
+/* Tailwind utilise la classe .dark pour ses variantes */
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
