@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   ArrowRight,
   Download,
-  Code2,
 } from "lucide-react";
 
 import {
@@ -146,14 +145,18 @@ export default async function HomePage({ params }: Props) {
             </a>
           </div>
 
-          <div className="mt-10 flex gap-5">
+          {/* SOCIAL LINKS */}
+          <div className="mt-10 flex items-center gap-6">
             <a
               href="https://github.com/bilalidjanfarou-svg"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
+              className="text-slate-700 transition-all duration-300
+              hover:-translate-y-1 hover:text-blue-500
+              dark:text-white"
             >
-              <FaGithub size={23} />
+              <FaGithub size={26} />
             </a>
 
             <a
@@ -161,37 +164,48 @@ export default async function HomePage({ params }: Props) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
+              className="text-slate-700 transition-all duration-300
+              hover:-translate-y-1 hover:text-blue-500
+              dark:text-white"
             >
-              <FaLinkedin size={23} />
+              <FaLinkedin size={26} />
             </a>
           </div>
         </div>
 
-        {/* PHOTO */}
-        <div className="flex justify-center">
-          <div className="relative flex h-72 w-72
-            items-center justify-center rounded-full
-            border-4 border-blue-500 bg-blue-500/10
-            shadow-2xl shadow-blue-500/20
-            md:h-96 md:w-96">
+        {/* PHOTO DE PROFIL */}
+<div className="flex justify-center">
+  <div className="relative flex h-72 w-72 items-center
+    justify-center rounded-full border-4 border-blue-500
+    shadow-2xl shadow-blue-500/20
+    md:h-96 md:w-96">
 
-            <Code2 size={110} className="text-blue-500" />
+    <Image
+      src="/image/profile/bilali.jpeg"
+      alt="Photo de profil de Bilali Djanfarou"
+      fill
+      priority
+      sizes="(max-width: 768px) 288px, 384px"
+      className="rounded-full object-cover object-top"
+    />
 
-            <span className="absolute -bottom-3 rounded-full
-              border border-blue-500/30 bg-white px-5 py-2
-              text-sm font-semibold text-blue-600
-              dark:bg-[#102B50] dark:text-blue-300">
-              Web Developer
-            </span>
-          </div>
-        </div>
+    {/* BADGE PROFESSIONNEL */}
+    <span className="absolute -bottom-3 z-10 rounded-full
+      border border-blue-500/30 bg-white px-5 py-2
+      text-sm font-semibold text-blue-600 shadow-lg
+      dark:bg-[#102B50] dark:text-blue-300">
+      Web Developer
+    </span>
+
+  </div>
+</div>
       </section>
 
       {/* FOOTER */}
       <footer className="border-t border-slate-200
         px-6 py-8 text-center text-sm text-slate-500
         dark:border-white/10 dark:text-slate-400">
-        © {new Date().getFullYear()} Bilali Djanfarou.
+        © 2026 Bilali Djanfarou.
         {isEnglish ? " All rights reserved." : " Tous droits réservés."}
       </footer>
 
